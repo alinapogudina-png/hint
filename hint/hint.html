@@ -1,0 +1,62 @@
+<div class="fx-hint-place" style="width:60px;height:60px;display:inline-block;">
+  <style>
+    .fx-hint-place-btn {
+      width:60px;height:60px;border-radius:50%;border:2.5px solid #ffe77c;
+      display:flex;align-items:center;justify-content:center;
+      background:#fffde6;cursor:pointer;user-select:none;transition:filter .15s;
+    }
+    .fx-hint-place-btn img {max-width:40px;max-height:40px;}
+    .fx-hint-place-popup {
+      all:unset; /* reset наследование генили */
+      display:block;position:fixed;left:50vw;top:50vh;transform:translate(-50%,-50%);
+      min-width:240px;max-width:380px;padding:28px 30px 18px 28px;
+      background:#fffde9;border-radius:18px;border:4px solid #ffe370;
+      box-shadow:0 8px 30px #ffd86b96,0 0 0 8px #ffaa2a14 inset;
+      color:#62400f;font-size:1.13em;z-index:2147483646;
+      font-family:'EB Garamond','Montserrat','Georgia',serif;
+      cursor:grab;user-select:none;animation:popfade .39s cubic-bezier(.93,0,.6,1.11);
+    }
+    .fx-hint-place-popup .closebtn{
+      position:absolute;top:7px;right:13px;color:#aa8d25;font-size:1.22em;
+      font-weight:bold;cursor:pointer;background:#fff9de;border-radius:8px;
+      padding:0 9px;box-shadow:0 2px 8px #ffe97e17;transition:.12s;
+    }
+    .fx-hint-place-popup .closebtn:hover {color:#fa6a01;background:#fff3ca;}
+    @keyframes popfade {0%{opacity:0;transform:translate(-50%,-65%) scale(.7);}90%{opacity:1;transform:translate(-50%,-54%) scale(1.08);}100%{opacity:1;transform:translate(-50%,-50%) scale(1);}}
+  </style>
+  <!-- МЕНЯЙ икону и подсказку для каждой кнопки! -->
+  <div class="fx-hint-place-btn">
+    <img src="https://i.postimg.cc/TwzbgfYj/pngwing-com61.png" alt="Подсказка">
+  </div>
+  <script>
+    (function(){
+      var btn = document.currentScript.parentNode.querySelector('.fx-hint-place-btn');
+      var hintText = `<b>Подсказка!</b><br>Любой текст здесь, <b>жирный</b>, <i>курсив</i>, <span style="color:#ffc307">цветной</span>.<br>Окно таскается мышкой.`;
+      var currPopup = null, moving=false,sx=0,sy=0,ox=0,oy=0;
+      btn.onclick = function(){
+        // Удалить прошлые popup от таких же виджетов (чтобы каждая только 1)
+        document.querySelectorAll('.fx-hint-place-popup').forEach(p=>p.remove());
+        // делаем popup:
+        currPopup = document.createElement('div');
+        currPopup.className = 'fx-hint-place-popup';
+        currPopup.innerHTML = `<span class="closebtn">&times;</span>${hintText}`;
+        document.body.appendChild(currPopup);
+        // drag'n'drop
+        currPopup.onmousedown = function(e){
+          if(e.target.classList.contains('closebtn'))return;
+          moving=true;sx=e.clientX;sy=e.clientY;ox=currPopup.offsetLeft;oy=currPopup.offsetTop;
+          currPopup.style.cursor="grabbing";
+        }
+        document.onmousemove = function(e){
+          if(moving){
+            currPopup.style.left=(ox+e.clientX-sx)+'px';
+            currPopup.style.top=(oy+e.clientY-sy)+'px';
+            currPopup.style.transform='';
+          }
+        }
+        document.onmouseup = function(){moving=false;if(currPopup)currPopup.style.cursor="grab";}
+        currPopup.querySelector('.closebtn').onclick=function(){currPopup.remove();}
+      }
+    })();
+  </script>
+</div>
